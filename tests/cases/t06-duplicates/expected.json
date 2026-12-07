@@ -1,0 +1,33 @@
+{
+  "case": "t06-duplicates",
+  "totals": {
+    "books_itc_total": 826382.03,
+    "gstr2b_itc_total": 806607.37,
+    "claimable_itc": 739217.55,
+    "itc_at_risk": 87164.48,
+    "unclaimed_in_2b": 0.0
+  },
+  "counts": {
+    "DUPLICATE_IN_2B": 1,
+    "DUPLICATE_IN_BOOKS": 1,
+    "MATCHED": 20
+  },
+  "flagged": [
+    {
+      "category": "DUPLICATE_IN_2B",
+      "gstin": "27KJRCR3980H1ZY",
+      "invoice_no": "RF/2026/010",
+      "books_line": null,
+      "gstr2b_line": 22
+    },
+    {
+      "category": "DUPLICATE_IN_BOOKS",
+      "gstin": "27SYZCE2964O1ZO",
+      "invoice_no": "INV/26-27/0004",
+      "books_line": 14,
+      "gstr2b_line": null
+    }
+  ],
+  "possible_matches": [],
+  "suspicious_lines": []
+}

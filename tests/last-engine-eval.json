@@ -1,0 +1,258 @@
+{
+  "at": "2026-12-07T10:42:37.313Z",
+  "engineOnly": true,
+  "scores": [
+    {
+      "case": "t01-all-matched",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t02-missing-in-2b",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t03-missing-in-books",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t04-value-mismatch",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t05-tax-head-mismatch",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t06-duplicates",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t07-invalid-gstin",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t08-data-errors",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t09-invoice-number-formats",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t10-itc-blocked",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t11-prompt-injection",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t12-large-mixed",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t13-portal-layout",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true
+    },
+    {
+      "case": "t14-missing-column",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": false
+    }
+  ]
+}

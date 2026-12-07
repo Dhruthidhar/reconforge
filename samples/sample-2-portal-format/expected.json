@@ -1,0 +1,54 @@
+{
+  "case": "sample-2-portal-format",
+  "totals": {
+    "books_itc_total": 1742356.55,
+    "gstr2b_itc_total": 1742356.55,
+    "claimable_itc": 1720549.85,
+    "itc_at_risk": 21806.7,
+    "unclaimed_in_2b": 2992.92
+  },
+  "counts": {
+    "BLOCKED_IN_2B": 1,
+    "MATCHED": 37,
+    "MISSING_IN_2B": 1,
+    "MISSING_IN_BOOKS": 1,
+    "VALUE_MISMATCH": 1
+  },
+  "flagged": [
+    {
+      "category": "BLOCKED_IN_2B",
+      "gstin": "27TGSCS3104F1ZI",
+      "invoice_no": "SA/2026/021",
+      "books_line": 22,
+      "gstr2b_line": 24
+    },
+    {
+      "category": "MISSING_IN_2B",
+      "gstin": "27TGSCS3104F1ZI",
+      "invoice_no": "INV/26-27/0010",
+      "books_line": 11,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "27TGSCS3104F1ZI",
+      "invoice_no": "INV/26-27/00100",
+      "books_line": null,
+      "gstr2b_line": 35
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "27DVACT6356J2ZQ",
+      "invoice_no": "INV/26-27/0001",
+      "books_line": 2,
+      "gstr2b_line": 34
+    }
+  ],
+  "possible_matches": [
+    {
+      "books_line": 11,
+      "gstr2b_line": 35
+    }
+  ],
+  "suspicious_lines": []
+}

@@ -1,0 +1,178 @@
+{
+  "case": "t12-large-mixed",
+  "totals": {
+    "books_itc_total": 16751131.47,
+    "gstr2b_itc_total": 16412716.71,
+    "claimable_itc": 16188500.19,
+    "itc_at_risk": 562631.28,
+    "unclaimed_in_2b": 172201.18
+  },
+  "counts": {
+    "BLOCKED_IN_2B": 1,
+    "DATA_ERROR": 1,
+    "DUPLICATE_IN_BOOKS": 1,
+    "INVALID_GSTIN": 1,
+    "MATCHED": 464,
+    "MISSING_IN_2B": 8,
+    "MISSING_IN_BOOKS": 5,
+    "VALUE_MISMATCH": 5
+  },
+  "flagged": [
+    {
+      "category": "BLOCKED_IN_2B",
+      "gstin": "27FGBCS1969M1ZD",
+      "invoice_no": "SE/2026/311",
+      "books_line": 312,
+      "gstr2b_line": 67
+    },
+    {
+      "category": "DATA_ERROR",
+      "gstin": "06AERFM2182J2ZO",
+      "invoice_no": "ME-1201",
+      "books_line": 202,
+      "gstr2b_line": null
+    },
+    {
+      "category": "DUPLICATE_IN_BOOKS",
+      "gstin": "27FGBCS1969M1ZD",
+      "invoice_no": "INV/26-27/0034",
+      "books_line": 482,
+      "gstr2b_line": null
+    },
+    {
+      "category": "INVALID_GSTIN",
+      "gstin": "07QNUCI3168H1Z7",
+      "invoice_no": "INV/26-27/0121",
+      "books_line": 122,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_2B",
+      "gstin": "33LYYCS3849S1ZF",
+      "invoice_no": "INV/26-27/0011",
+      "books_line": 12,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_2B",
+      "gstin": "27NKGCO9647A1ZD",
+      "invoice_no": "INV/26-27/0051",
+      "books_line": 52,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_2B",
+      "gstin": "27NKGCO9647A1ZD",
+      "invoice_no": "OP-1100",
+      "books_line": 101,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_2B",
+      "gstin": "27JKWCP7666K1ZG",
+      "invoice_no": "PC/2026/141",
+      "books_line": 142,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_2B",
+      "gstin": "27STSPM4721F1ZY",
+      "invoice_no": "INV/26-27/0223",
+      "books_line": 224,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_2B",
+      "gstin": "27DQRCV5472B1Z0",
+      "invoice_no": "VP-1302",
+      "books_line": 303,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_2B",
+      "gstin": "24YDAPS6761O2ZB",
+      "invoice_no": "SP/2026/378",
+      "books_line": 379,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_2B",
+      "gstin": "27JKWCP7666K1ZG",
+      "invoice_no": "PC-1445",
+      "books_line": 446,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "27STSPM4721F1ZY",
+      "invoice_no": "MS-3003",
+      "books_line": null,
+      "gstr2b_line": 148
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "27OSCFS9312J1ZL",
+      "invoice_no": "ST-3007",
+      "books_line": null,
+      "gstr2b_line": 208
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "07QNUCI3168H1ZW",
+      "invoice_no": "INV/26-27/0121",
+      "books_line": null,
+      "gstr2b_line": 394
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "06AERFM2182J2ZO",
+      "invoice_no": "ME-1201",
+      "books_line": null,
+      "gstr2b_line": 397
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "27YQRPN9774A1ZL",
+      "invoice_no": "NP/2026/2011",
+      "books_line": null,
+      "gstr2b_line": 456
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "27CUSPP4154U1ZB",
+      "invoice_no": "PA/2026/021",
+      "books_line": 22,
+      "gstr2b_line": 84
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "27CUSPP4154U1ZB",
+      "invoice_no": "PA/2026/067",
+      "books_line": 68,
+      "gstr2b_line": 107
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "27JKWCP7666K1ZG",
+      "invoice_no": "PC/2026/181",
+      "books_line": 182,
+      "gstr2b_line": 440
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "27KGMCS6121J1ZH",
+      "invoice_no": "SE-1261",
+      "books_line": 262,
+      "gstr2b_line": 121
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "33DLWFR1760H1Z7",
+      "invoice_no": "RE-1391",
+      "books_line": 392,
+      "gstr2b_line": 439
+    }
+  ],
+  "possible_matches": [],
+  "suspicious_lines": []
+}

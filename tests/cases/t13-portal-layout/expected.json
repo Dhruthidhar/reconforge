@@ -1,0 +1,40 @@
+{
+  "case": "t13-portal-layout",
+  "totals": {
+    "books_itc_total": 859813.52,
+    "gstr2b_itc_total": 841877.1,
+    "claimable_itc": 841877.1,
+    "itc_at_risk": 17936.42,
+    "unclaimed_in_2b": 0.0
+  },
+  "counts": {
+    "MATCHED": 21,
+    "MISSING_IN_2B": 2,
+    "VALUE_MISMATCH": 1
+  },
+  "flagged": [
+    {
+      "category": "MISSING_IN_2B",
+      "gstin": "27NCEFI2064E2Z6",
+      "invoice_no": "INV/26-27/0007",
+      "books_line": 8,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_2B",
+      "gstin": "27NCEFI2064E2Z6",
+      "invoice_no": "IA-1020",
+      "books_line": 21,
+      "gstr2b_line": null
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "33JPQCS6818L1ZM",
+      "invoice_no": "SP-1012",
+      "books_line": 13,
+      "gstr2b_line": 11
+    }
+  ],
+  "possible_matches": [],
+  "suspicious_lines": []
+}

@@ -1,0 +1,32 @@
+{
+  "case": "t05-tax-head-mismatch",
+  "totals": {
+    "books_itc_total": 466972.43,
+    "gstr2b_itc_total": 466972.43,
+    "claimable_itc": 466972.43,
+    "itc_at_risk": 0.0,
+    "unclaimed_in_2b": 0.0
+  },
+  "counts": {
+    "MATCHED": 16,
+    "VALUE_MISMATCH": 2
+  },
+  "flagged": [
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "29UPACL4073J1ZW",
+      "invoice_no": "LH-1001",
+      "books_line": 2,
+      "gstr2b_line": 9
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "27MHXFO7797S1ZQ",
+      "invoice_no": "OP/2026/002",
+      "books_line": 3,
+      "gstr2b_line": 10
+    }
+  ],
+  "possible_matches": [],
+  "suspicious_lines": []
+}

@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.logs/
+# Runtime data written by the agent (judges' inputs, reports, mock outbox and ledger)
+workspace/

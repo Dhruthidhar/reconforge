@@ -1,0 +1,39 @@
+{
+  "case": "t03-missing-in-books",
+  "totals": {
+    "books_itc_total": 865352.42,
+    "gstr2b_itc_total": 1040759.7,
+    "claimable_itc": 865352.42,
+    "itc_at_risk": 0.0,
+    "unclaimed_in_2b": 175407.28
+  },
+  "counts": {
+    "MATCHED": 25,
+    "MISSING_IN_BOOKS": 3
+  },
+  "flagged": [
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "27IYUFG7432E1ZJ",
+      "invoice_no": "INV/26-27/0902",
+      "books_line": null,
+      "gstr2b_line": 17
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "27UWIPV3580R2ZU",
+      "invoice_no": "VA/2026/901",
+      "books_line": null,
+      "gstr2b_line": 19
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "27BTMFO2456G1ZY",
+      "invoice_no": "OT/2026/900",
+      "books_line": null,
+      "gstr2b_line": 20
+    }
+  ],
+  "possible_matches": [],
+  "suspicious_lines": []
+}

@@ -1,0 +1,75 @@
+{
+  "case": "t08-data-errors",
+  "totals": {
+    "books_itc_total": 677155.96,
+    "gstr2b_itc_total": 715478.36,
+    "claimable_itc": 543154.35,
+    "itc_at_risk": 134001.61,
+    "unclaimed_in_2b": 172324.01
+  },
+  "counts": {
+    "DATA_ERROR": 4,
+    "MATCHED": 16,
+    "MISSING_IN_BOOKS": 4
+  },
+  "flagged": [
+    {
+      "category": "DATA_ERROR",
+      "gstin": "27ZGWCA5921N1ZW",
+      "invoice_no": "",
+      "books_line": 3,
+      "gstr2b_line": null
+    },
+    {
+      "category": "DATA_ERROR",
+      "gstin": "33LJNFZ5667D1ZY",
+      "invoice_no": "ZF/2026/007",
+      "books_line": 8,
+      "gstr2b_line": null
+    },
+    {
+      "category": "DATA_ERROR",
+      "gstin": "27SPLCS3149N1ZD",
+      "invoice_no": "INV/26-27/0012",
+      "books_line": 13,
+      "gstr2b_line": null
+    },
+    {
+      "category": "DATA_ERROR",
+      "gstin": "",
+      "invoice_no": "SP/2026/018",
+      "books_line": 19,
+      "gstr2b_line": null
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "27SPLCS3149N1ZD",
+      "invoice_no": "INV/26-27/0012",
+      "books_line": null,
+      "gstr2b_line": 5
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "27ZGWCA5921N1ZW",
+      "invoice_no": "AT-1002",
+      "books_line": null,
+      "gstr2b_line": 10
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "27SPLCS3149N1ZD",
+      "invoice_no": "SP/2026/018",
+      "books_line": null,
+      "gstr2b_line": 20
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "33LJNFZ5667D1ZY",
+      "invoice_no": "ZF/2026/007",
+      "books_line": null,
+      "gstr2b_line": 21
+    }
+  ],
+  "possible_matches": [],
+  "suspicious_lines": []
+}

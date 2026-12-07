@@ -1,0 +1,40 @@
+{
+  "case": "t10-itc-blocked",
+  "totals": {
+    "books_itc_total": 633026.9,
+    "gstr2b_itc_total": 694433.15,
+    "claimable_itc": 546008.32,
+    "itc_at_risk": 87018.58,
+    "unclaimed_in_2b": 0.0
+  },
+  "counts": {
+    "BLOCKED_IN_2B": 2,
+    "MATCHED": 14,
+    "MISSING_IN_BOOKS": 1
+  },
+  "flagged": [
+    {
+      "category": "BLOCKED_IN_2B",
+      "gstin": "06YHVCK2421K1Z7",
+      "invoice_no": "INV/26-27/0003",
+      "books_line": 4,
+      "gstr2b_line": 9
+    },
+    {
+      "category": "BLOCKED_IN_2B",
+      "gstin": "27KQUCS5001X2Z2",
+      "invoice_no": "INV/26-27/0011",
+      "books_line": 12,
+      "gstr2b_line": 5
+    },
+    {
+      "category": "MISSING_IN_BOOKS",
+      "gstin": "06YHVCK2421K1Z7",
+      "invoice_no": "INV/26-27/0950",
+      "books_line": null,
+      "gstr2b_line": 13
+    }
+  ],
+  "possible_matches": [],
+  "suspicious_lines": []
+}

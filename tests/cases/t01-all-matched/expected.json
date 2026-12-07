@@ -1,0 +1,16 @@
+{
+  "case": "t01-all-matched",
+  "totals": {
+    "books_itc_total": 609793.11,
+    "gstr2b_itc_total": 609793.11,
+    "claimable_itc": 609793.11,
+    "itc_at_risk": 0.0,
+    "unclaimed_in_2b": 0.0
+  },
+  "counts": {
+    "MATCHED": 15
+  },
+  "flagged": [],
+  "possible_matches": [],
+  "suspicious_lines": []
+}

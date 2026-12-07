@@ -1,0 +1,47 @@
+{
+  "name": "gst-itc-reconciler",
+  "description": "Reconciles a business's purchase register with its GSTR-2B, reports ITC claimable and at risk with a file:line citation for every figure, and asks for approval before e-mailing suppliers or posting the ITC-hold journal.",
+  "manifest": {
+    "model": {
+      "name": "",
+      "params": {
+        "temperature": 0,
+        "max_tokens": 6000,
+        "parallel_tool_calls": false
+      }
+    },
+    "instructions": "",
+    "mcp_servers": [
+      {
+        "name": "reconforge",
+        "preload": false,
+        "enable_tools": ["@all"],
+        "disable_tools": [],
+        "preload_tools": ["inspect_inputs", "reconcile", "save_report"],
+        "require_approval_for_tools": ["send_vendor_followup", "post_itc_journal"]
+      }
+    ],
+    "skills": [],
+    "config": {
+      "iteration_limit": 40,
+      "sandbox": {
+        "enabled": false,
+        "file_downloads": false
+      },
+      "dynamic_sub_agents": {
+        "enabled": false
+      },
+      "context_management": {
+        "compaction": {
+          "enabled": true,
+          "trigger": { "type": "input_tokens", "value": 48000 }
+        },
+        "large_tool_response": { "enabled": true }
+      },
+      "generative_ui": { "enabled": false },
+      "ask_user_questions": { "enabled": true },
+      "web_search": { "enabled": false },
+      "memory": { "enabled": false }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "case": "t04-value-mismatch",
+  "totals": {
+    "books_itc_total": 949044.89,
+    "gstr2b_itc_total": 947754.89,
+    "claimable_itc": 947754.89,
+    "itc_at_risk": 1290.0,
+    "unclaimed_in_2b": 0.0
+  },
+  "counts": {
+    "MATCHED": 17,
+    "VALUE_MISMATCH": 3
+  },
+  "flagged": [
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "27TKMPO9376Z1ZT",
+      "invoice_no": "INV/26-27/0002",
+      "books_line": 3,
+      "gstr2b_line": 13
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "36CGNCE9764Q1Z2",
+      "invoice_no": "EC/2026/006",
+      "books_line": 7,
+      "gstr2b_line": 10
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "gstin": "06BTYCO5334X2ZX",
+      "invoice_no": "INV/26-27/0013",
+      "books_line": 14,
+      "gstr2b_line": 20
+    }
+  ],
+  "possible_matches": [],
+  "suspicious_lines": []
+}

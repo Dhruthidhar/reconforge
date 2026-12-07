@@ -1,0 +1,7 @@
+{
+  "case": "t14-missing-column",
+  "blocking": true,
+  "blocking_problems": [
+    "purchase_register.csv has no taxable_value column"
+  ]
+}

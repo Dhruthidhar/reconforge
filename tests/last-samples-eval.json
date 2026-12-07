@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-07T10:41:16.076Z",
+  "engineOnly": false,
+  "scores": [
+    {
+      "case": "sample-1-normal",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 56,
+        "usage": {
+          "inputTokens": 44356,
+          "outputTokens": 2292
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m981e5n2y1pdc48bex86emz8",
+        "tools": 6,
+        "approvals": "3/3"
+      }
+    }
+  ]
+}
