@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(readFileSync(path.join(ROOT, p), 'utf8'));
-const live = read('tests/last-eval.json').scores;
+const live = read(process.env.EVAL_FILE || 'tests/last-eval.json').scores;
 const engine = read('tests/last-engine-eval.json').scores;
 const repo = process.argv[2] || process.env.REPO_URL || 'github.com/<team>/reconforge';
 
@@ -63,7 +63,8 @@ for (const [src, out] of [
   ['docs/slides/slides.html', 'docs/ReconForge-slides.pdf'],
 ]) {
   let html = readFileSync(path.join(ROOT, src), 'utf8');
-  for (const [k, v] of Object.entries(vars)) html = html.replaceAll(`{{${k}}}`, v);
+  const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  for (const [k, v] of Object.entries(vars)) html = html.replaceAll(`{{${k}}}`, k === 'EXTRA_MODELS' ? v : esc(v));
   const left = html.match(/\{\{[A-Z_]+\}\}/g);
   if (left) throw new Error(`${src}: unfilled ${[...new Set(left)].join(', ')}`);
   const filled = path.join(path.dirname(path.join(ROOT, src)), `.${path.basename(src, '.html')}.filled.html`);
