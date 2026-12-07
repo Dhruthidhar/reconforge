@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-07T10:41:16.076Z",
+  "at": "2026-12-07T11:59:10.051Z",
   "engineOnly": false,
   "scores": [
     {
-      "case": "sample-1-normal",
+      "case": "sample-3-hard",
       "pass": true,
       "totals": {
         "ok": 5,
@@ -11,7 +11,7 @@
         "misses": []
       },
       "flagged": {
-        "tp": 4,
+        "tp": 7,
         "fp": 0,
         "fn": 0,
         "misses": []
@@ -21,14 +21,19 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 56,
+        "seconds": 64.7,
         "usage": {
-          "inputTokens": 44356,
-          "outputTokens": 2292
+          "inputTokens": 38071,
+          "outputTokens": 2962
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m981e5n2y1pdc48bex86emz8",
-        "tools": 6,
-        "approvals": "3/3"
+        "sessionUrl": "http://localhost:8790/sessions/01m985whhp35mrv0brx5gamwh9",
+        "tools": 4,
+        "approvals": "1/1"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "0 e-mail(s), 1 journal",
+        "got": "0 e-mail(s), 1 journal"
       }
     }
   ]

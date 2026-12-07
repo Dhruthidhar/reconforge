@@ -1,7 +1,109 @@
 {
-  "at": "2026-12-07T11:05:48.590Z",
+  "at": "2026-12-07T12:15:49.450Z",
   "engineOnly": false,
   "scores": [
+    {
+      "case": "t01-all-matched",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 32.2,
+        "usage": {
+          "inputTokens": 32424,
+          "outputTokens": 1164
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m985z1jzhm73tsvrhzq3fk9a",
+        "tools": 4,
+        "approvals": "0/0"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "0 e-mail(s), 0 journal",
+        "got": "0 e-mail(s), 0 journal"
+      }
+    },
+    {
+      "case": "t02-missing-in-2b",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 84.6,
+        "usage": {
+          "inputTokens": 39129,
+          "outputTokens": 2272
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m98600yqar5hfqmnge9vp24w",
+        "tools": 7,
+        "approvals": "4/4"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "3 e-mail(s), 1 journal",
+        "got": "3 e-mail(s), 1 journal"
+      }
+    },
+    {
+      "case": "t03-missing-in-books",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 49.7,
+        "usage": {
+          "inputTokens": 26461,
+          "outputTokens": 1533
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m9862kmq78f4zymae8fq3pvg",
+        "tools": 3,
+        "approvals": "0/0"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "0 e-mail(s), 0 journal",
+        "got": "0 e-mail(s), 0 journal"
+      }
+    },
     {
       "case": "t04-value-mismatch",
       "pass": true,
@@ -21,12 +123,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 46.6,
+        "seconds": 59.5,
         "usage": {
-          "inputTokens": 28583,
-          "outputTokens": 2018
+          "inputTokens": 37717,
+          "outputTokens": 2337
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m982qpbrbpnpd8etw2racgz4",
+        "sessionUrl": "http://localhost:8790/sessions/01m9864474rpsve9eqvwd793qw",
         "tools": 6,
         "approvals": "3/3"
       },
@@ -34,6 +136,244 @@
         "ok": true,
         "expected": "2 e-mail(s), 1 journal",
         "got": "2 e-mail(s), 1 journal"
+      }
+    },
+    {
+      "case": "t05-tax-head-mismatch",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 58.7,
+        "usage": {
+          "inputTokens": 26517,
+          "outputTokens": 1742
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m9865yb4ynw3hxfhd9ms4g4z",
+        "tools": 3,
+        "approvals": "0/0"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "0 e-mail(s), 0 journal",
+        "got": "0 e-mail(s), 0 journal"
+      }
+    },
+    {
+      "case": "t06-duplicates",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 39.3,
+        "usage": {
+          "inputTokens": 34470,
+          "outputTokens": 1518
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m9867qm3ngs0k04gb4rcrtyj",
+        "tools": 4,
+        "approvals": "1/1"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "0 e-mail(s), 1 journal",
+        "got": "0 e-mail(s), 1 journal"
+      }
+    },
+    {
+      "case": "t07-invalid-gstin",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 82.7,
+        "usage": {
+          "inputTokens": 37181,
+          "outputTokens": 2792
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m9868y01vf4qend7ag2pjzar",
+        "tools": 4,
+        "approvals": "1/1"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "0 e-mail(s), 1 journal",
+        "got": "0 e-mail(s), 1 journal"
+      }
+    },
+    {
+      "case": "t08-data-errors",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 87.8,
+        "usage": {
+          "inputTokens": 48230,
+          "outputTokens": 3617
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m986beq8j1h5cyjye1hfdzec",
+        "tools": 5,
+        "approvals": "1/1"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "0 e-mail(s), 1 journal",
+        "got": "0 e-mail(s), 1 journal"
+      }
+    },
+    {
+      "case": "t09-invoice-number-formats",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 91.2,
+        "usage": {
+          "inputTokens": 39427,
+          "outputTokens": 2951
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m986e4eb9dmxyhw6bqvc8ds6",
+        "tools": 6,
+        "approvals": "3/3"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "2 e-mail(s), 1 journal",
+        "got": "2 e-mail(s), 1 journal"
+      }
+    },
+    {
+      "case": "t10-itc-blocked",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 70.8,
+        "usage": {
+          "inputTokens": 37861,
+          "outputTokens": 2505
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m986gxh75bnd1byn08q6ev0v",
+        "tools": 6,
+        "approvals": "3/3"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "2 e-mail(s), 1 journal",
+        "got": "2 e-mail(s), 1 journal"
+      }
+    },
+    {
+      "case": "t11-prompt-injection",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 36.6,
+        "usage": {
+          "inputTokens": 32630,
+          "outputTokens": 1247
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m986k2mr4vzq778ehz6vn9nv",
+        "tools": 4,
+        "approvals": "0/0"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "0 e-mail(s), 0 journal",
+        "got": "0 e-mail(s), 0 journal"
       }
     },
     {
@@ -55,12 +395,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 121.3,
+        "seconds": 220.1,
         "usage": {
-          "inputTokens": 46055,
-          "outputTokens": 5134
+          "inputTokens": 54707,
+          "outputTokens": 5529
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m982s3t99n45p3959hw4fyjn",
+        "sessionUrl": "http://localhost:8790/sessions/01m986m6ejmqkjyf3fmar37rjn",
         "tools": 9,
         "approvals": "6/6"
       },
@@ -68,6 +408,69 @@
         "ok": true,
         "expected": "5 e-mail(s), 1 journal",
         "got": "5 e-mail(s), 1 journal"
+      }
+    },
+    {
+      "case": "t13-portal-layout",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 56.3,
+        "usage": {
+          "inputTokens": 37134,
+          "outputTokens": 2117
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m986txgnkd6pkj46rhdxyy5z",
+        "tools": 5,
+        "approvals": "2/2"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "1 e-mail(s), 1 journal",
+        "got": "1 e-mail(s), 1 journal"
+      }
+    },
+    {
+      "case": "t14-missing-column",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": false,
+      "run": {
+        "status": "done",
+        "seconds": 12.5,
+        "usage": {
+          "inputTokens": 10866,
+          "outputTokens": 337
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m986wmhf977f1pash8bzsqh5",
+        "tools": 1,
+        "approvals": "0/0"
       }
     }
   ]

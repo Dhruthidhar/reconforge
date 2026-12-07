@@ -18,10 +18,10 @@ Every month, every GST-registered business in India has to check that the input 
 Needs Node.js 20+ and Python 3 (Python only for the independent answer checker).
 
 ```bash
-git clone <this-repo-url> reconforge && cd reconforge
+git clone https://github.com/Dhruthidhar/reconforge && cd reconforge
 npm install
 npm run trueforge             # terminal 1: TrueForge agent server on :8790 (keep running)
-cp .env.example .env          # then set PRIMARY_API_KEY (and FALLBACK_API_KEY) in .env
+cp .env.example .env          # then set PRIMARY_API_KEY / FALLBACK_API_KEY (and optionally DAYTONA_API_KEY) in .env
 npm run setup                 # registers models, MCP server, skill and the agent with TrueForge
 npm start                     # terminal 2: ReconForge MCP server + desk on :8791 (keep running)
 npm run eval                  # optional: run the 14-case test set and print the score
@@ -84,7 +84,7 @@ A case passes when all five totals are within ₹1, every flagged invoice has th
 | Tool approval | `require_approval_for_tools: [send_vendor_followup, post_itc_journal]`: e-mails and journal postings pause until approved; a denial is respected and reported |
 | Deferred tool loading | `preload: false`; only `inspect_inputs`, `reconcile` and `save_report` are preloaded, the rest load on demand |
 | Parallel tool calls + approvals | All checklist actions are requested in one step; TrueForge shows one approval per action and the person decides each separately |
-| Skills | `gst-itc-reconciliation` SKILL.md (GST rules, categories, e-mail tone). Registered natively from git when TrueForge has a sandbox (`SKILLS_GIT_URL`), otherwise served through `load_skill` |
+| Sandbox + Skills | A Daytona sandbox (`DAYTONA_API_KEY`) is registered as TrueForge's sandbox provider; the `gst-itc-reconciliation` SKILL.md (GST rules, categories, e-mail tone) is registered natively from this repo (`SKILLS_GIT_URL`). Without a sandbox the same skill is served through the `load_skill` MCP tool |
 | Context management | Compaction at 48k input tokens and large-tool-response handling (the 480-row case) |
 | Ask user questions | Enabled, so the agent can stop and ask instead of guessing |
 | Schedules | `monthly-itc-reconciliation`: 09:00 IST on the 14th (when GSTR-2B is generated). Created paused by `npm run setup`; "Run now" starts a session that waits for approvals |
