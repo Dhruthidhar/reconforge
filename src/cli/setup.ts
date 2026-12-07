@@ -170,7 +170,7 @@ async function main(): Promise<void> {
   try {
     const existingSchedules = await api<{ data: Array<{ id: string; name: string }> }>('GET', '/api/v1/schedules?limit=25');
     const found = existingSchedules.data.find((s) => s.name === schedule.name);
-    if (found) await api('PUT', `/api/v1/schedules/${encodeURIComponent(found.id)}`, { manifest: schedule.manifest });
+    if (found) await api('PUT', `/api/v1/schedules/${encodeURIComponent(found.id)}`, { name: schedule.name, manifest: schedule.manifest });
     else await api('POST', '/api/v1/schedules', schedule);
     log(`schedule ${schedule.name}: 09:00 IST on the 14th of every month (paused; activate or "Run now" in TrueForge)`);
   } catch (error) {
