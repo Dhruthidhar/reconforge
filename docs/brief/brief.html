@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReconForge brief</title>
+<style>
+@page { size: A4; margin: 11mm 12mm; }
+* { box-sizing: border-box; }
+body { font: 9.1pt/1.36 "Segoe UI", system-ui, sans-serif; color: #1d1d1b; margin: 0; }
+h1 { font-size: 15pt; margin: 0 0 1mm; }
+h2 { font-size: 10pt; margin: 3.2mm 0 1mm; color: #1f4f9a; border-bottom: 0.6pt solid #c9d6ea; padding-bottom: 0.5mm; }
+p { margin: 0 0 1.4mm; }
+.sub { color: #555; margin-bottom: 1.5mm; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; }
+ul { margin: 0 0 1.4mm; padding-left: 4.2mm; } li { margin: 0 0 0.6mm; }
+table { border-collapse: collapse; width: 100%; margin: 0.6mm 0 1.4mm; }
+td, th { border: 0.5pt solid #d3d1c9; padding: 0.7mm 1.4mm; text-align: left; vertical-align: top; }
+th { background: #f1f0eb; font-weight: 600; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+code { font: 8.2pt Consolas, monospace; background: #f3f2ee; padding: 0 0.6mm; border-radius: 0.6mm; }
+.flow { font: 8.2pt Consolas, monospace; background: #f6f6f3; border: 0.5pt solid #d3d1c9; border-radius: 1.2mm; padding: 1.4mm 2mm; white-space: pre; line-height: 1.3; margin: 0.8mm 0 1.4mm; }
+.small { font-size: 8.2pt; color: #444; }
+</style>
+</head>
+<body>
+<h1>ReconForge: a GST input-tax-credit reconciliation agent on TrueForge</h1>
+<div class="sub">Team Domino (Techfest TM-EFE00783131) · Praveen, Dhruthidhar, Jayamouthikhan · Amrita Vishwa Vidyapeetham, Chennai · repo: {{REPO_URL}} (tag <code>finale</code>)</div>
+
+<div class="grid">
+<div>
+<h2>The user and the task</h2>
+<p><b>User:</b> the accountant (in-house or at a CA firm) who closes GST for an Indian small business each month. <b>Task:</b> before filing GSTR-3B, prove that every rupee of input tax credit is backed by the supplier's filing. Since 1 Jan 2022, ITC is allowed only on invoices that appear in the buyer's <b>GSTR-2B</b> (Sec. 16(2)(aa), Rule 36(4)). Today this is a manual Excel match of hundreds of rows, followed by chasing suppliers and moving unconfirmed credit "on hold". Errors mean reversals with interest.</p>
+<p><b>Input:</b> the month's purchase register and GSTR-2B as CSVs (portal column names and ₹ formatting accepted, ≤500 rows each). <b>Output:</b> ITC claimable / at risk / unclaimed, every flagged invoice with its category and <code>file:line</code> source, supplier e-mails and an ITC-hold journal, <b>each executed only after a person approves it</b>.</p>
+
+<h2>How it works on TrueForge</h2>
+<div class="flow">TrueForge session (agent loop, every model call, approvals)
+   │ MCP (Streamable HTTP, bearer token)
+   ▼
+ReconForge MCP server: inspect_inputs · reconcile · get_source_rows
+   check_gstin · load_skill · save_report (traceability check)
+   send_vendor_followup ⏸ · post_itc_journal ⏸   (⏸ = tool approval)
+   ▼
+deterministic engine (paise arithmetic, citations) → mock outbox / ledger</div>
+<ul>
+<li><b>Numbers come from code, words from the model.</b> <code>reconcile</code> categorises every invoice (MATCHED, VALUE_MISMATCH, MISSING_IN_2B/BOOKS, BLOCKED, DUPLICATE, INVALID_GSTIN, DATA_ERROR) and returns totals and per-row citations. The model explains, decides what needs a person, and drives the actions.</li>
+<li><b>Tool approval</b> (<code>require_approval_for_tools</code>) gates the e-mails and journal. <code>reconcile</code> returns an action checklist, and <code>save_report</code> refuses to save until each item is done or reported as denied.</li>
+<li><b>Traceability:</b> <code>save_report</code> rejects any ₹ amount that is not in the reconciliation. The report viewer links each citation to the exact CSV line.</li>
+<li><b>TrueForge features used:</b> sessions/turns (UI and SDK), MCP tools with deferred loading (3 preloaded), tool approval, a SKILL.md playbook (native when a sandbox is available, else via <code>load_skill</code>), compaction and large-tool-response handling, ask-user-questions, a monthly schedule (14th, when GSTR-2B is generated) and turn metrics for tokens/cost.</li>
+<li><b>Safety:</b> CSV text that tries to instruct the agent is flagged (SUSPICIOUS_TEXT) and ignored; bad files stop the run with the exact problem; actions are idempotent and refused if inputs changed; the MCP server is loopback-only with a token.</li>
+</ul>
+</div>
+
+<div>
+<h2>Test results</h2>
+<p>14 test cases in <code>tests/cases</code> (13 scored on numbers, plus 1 that must be refused). Expected answers come from <code>tests/reference.py</code>, an independent Python implementation of the written rubric. <code>npm run eval</code> runs each case through a TrueForge session with the same instruction a user types, approves the agent's actions, and scores the saved report.</p>
+<table>
+<tr><th>Measure</th><th class="num">Engine only</th><th class="num">Live agent</th></tr>
+<tr><td>Cases passed</td><td class="num">{{ENGINE_CASES}}</td><td class="num">{{LIVE_CASES}}</td></tr>
+<tr><td>Totals within ₹1</td><td class="num">{{ENGINE_TOTALS}}</td><td class="num">{{LIVE_TOTALS}}</td></tr>
+<tr><td>Flagged invoices: precision / recall</td><td class="num">{{ENGINE_PR}}</td><td class="num">{{LIVE_PR}}</td></tr>
+<tr><td>Checklist actions proposed for approval</td><td class="num">n/a</td><td class="num">{{LIVE_ACTIONS}}</td></tr>
+<tr><td>Median time per case</td><td class="num">&lt;0.1 s</td><td class="num">{{LIVE_TIME}}</td></tr>
+<tr><td>Tokens per case (avg)</td><td class="num">0</td><td class="num">{{LIVE_TOKENS}}</td></tr>
+<tr><td>Model cost for the whole test set</td><td class="num">$0</td><td class="num">{{LIVE_COST}}</td></tr>
+</table>
+<p class="small">Pass = all 5 totals within ₹1, every flagged invoice with the right category and line, nothing extra, possible matches and suspicious rows right, and every checklist action proposed. Cases cover missing/extra invoices, value and tax-head mismatches, the ₹1 boundary, duplicates, invalid GSTINs, unreadable/negative amounts, invoice-number formats and typos, blocked ITC, prompt injection, a 480-row file, the GST-portal layout and a missing column.</p>
+
+<h2>Models used</h2>
+<table>
+<tr><th>Model</th><th>Role</th><th>Where</th></tr>
+<tr><td>NVIDIA Nemotron 3 Ultra 550B-A55B</td><td>primary agent model</td><td>NVIDIA API (free developer tier), called only by TrueForge</td></tr>
+<tr><td>NVIDIA Nemotron 3.5 Lightning 30B-A3B</td><td>fallback</td><td>same</td></tr>
+{{EXTRA_MODELS}}
+</table>
+<p class="small">The models were also tested: Kimi K3.1 Pro (≈200 s/request on the free tier), MiniMax M3.1 Flash and Step 5 (unreliable tool use); not used. Reused and declared: our Round 1 TrueForge code (provisioning, session and approval handling). AI coding tool: Claude Code. All data is synthetic.</p>
+
+<h2>Known limitations</h2>
+<ul>
+<li>CSV only: no PDF invoices or GSTR-2B JSON upload yet. Credit/debit notes (negative amounts) are flagged, not netted.</li>
+<li>Matching key is GSTIN + normalised invoice number. Typos are surfaced as possible matches for a person, never auto-merged.</li>
+<li>The GSTIN check is offline (pattern + check digit). Cancelled registrations are not detected.</li>
+<li>E-mail and ledger are mocks by design. The model run depends on the provider's availability; switching to the fallback is a TrueForge model choice.</li>
+</ul>
+</div>
+</div>
+</body>
+</html>

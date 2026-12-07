@@ -106,6 +106,23 @@ async function main(): Promise<void> {
   });
   log(`registered MCP server ${config.mcpServerName} -> ${mcpUrl}`);
 
+  // Optional cloud sandbox (Daytona): needed by TrueForge for native skills and Code Mode.
+  let sandboxEnv: string | undefined;
+  const daytonaKey = (process.env.DAYTONA_API_KEY ?? '').trim();
+  if (daytonaKey) {
+    await api('PUT', '/api/v1/settings/sandbox-providers', {
+      manifest: { type: 'daytona', auth: { api_key: daytonaKey }, exec_timeout_ms: 60000, auto_stop_interval_in_minutes: 5, auto_archive_interval_in_minutes: 60, auto_delete_interval_in_minutes: 1440 },
+    });
+    sandboxEnv = 'reconforge';
+    const envManifest = { name: sandboxEnv, description: 'Sandbox for the gst-itc-reconciler agent (skills).' };
+    try {
+      await api('POST', '/api/v1/sandbox-environments', { manifest: envManifest });
+    } catch (error) {
+      if (!/exist|409|conflict/i.test((error as Error).message)) throw error;
+    }
+    log(`registered Daytona sandbox provider and environment "${sandboxEnv}"`);
+  }
+
   const caps = await api<{ data: { skill?: { enabled: boolean; reason?: string }; sandbox?: { enabled: boolean } } }>('GET', '/api/v1/capabilities');
   const skills = listSkills();
   const gitUrl = (process.env.SKILLS_GIT_URL ?? '').trim();
@@ -129,7 +146,8 @@ async function main(): Promise<void> {
   definition.manifest.model.name = refs.primary;
   definition.manifest.instructions = readFileSync(path.join(ROOT, 'trueforge', 'instructions.md'), 'utf8').replace('{{SKILL_HINT}}', skillHint);
   definition.manifest.skills = native.map((name) => ({ name, preload: false }));
-  definition.manifest.config.sandbox.enabled = Boolean(caps.data.sandbox?.enabled && native.length);
+  const useSandbox = Boolean(caps.data.sandbox?.enabled && native.length);
+  definition.manifest.config.sandbox = useSandbox ? { enabled: true, file_downloads: false, ...(sandboxEnv ? { environment_name: sandboxEnv } : {}) } : { enabled: false, file_downloads: false };
   definition.name = config.agentName;
 
   const list = await api<{ data: Array<{ id: string; name: string }> }>('GET', `/api/v1/agents?agent_name=${encodeURIComponent(config.agentName)}&limit=50`);
@@ -140,6 +158,23 @@ async function main(): Promise<void> {
   } else {
     const created = await api<{ data: { id: string } }>('POST', '/api/v1/agents', definition);
     log(`created agent ${config.agentName} (${created.data.id}) on ${refs.primary}`);
+  }
+
+  // Monthly run: GSTR-2B is generated on the 14th. The schedule starts paused; "Run now" in
+  // TrueForge's Schedules page (or activating it) starts a session that waits for approvals.
+  const schedule = {
+    agent_name: config.agentName,
+    name: 'monthly-itc-reconciliation',
+    manifest: { task: 'Reconcile GST ITC for case current-month', cron: '0 9 14 * *', timezone: 'Asia/Kolkata', status: 'paused' },
+  };
+  try {
+    const existingSchedules = await api<{ data: Array<{ id: string; name: string }> }>('GET', '/api/v1/schedules?limit=25');
+    const found = existingSchedules.data.find((s) => s.name === schedule.name);
+    if (found) await api('PUT', `/api/v1/schedules/${encodeURIComponent(found.id)}`, { manifest: schedule.manifest });
+    else await api('POST', '/api/v1/schedules', schedule);
+    log(`schedule ${schedule.name}: 09:00 IST on the 14th of every month (paused; activate or "Run now" in TrueForge)`);
+  } catch (error) {
+    log(`schedule not created: ${(error as Error).message}`);
   }
 
   log('');

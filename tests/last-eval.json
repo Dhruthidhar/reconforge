@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-07T11:05:48.590Z",
+  "engineOnly": false,
+  "scores": [
+    {
+      "case": "t04-value-mismatch",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 46.6,
+        "usage": {
+          "inputTokens": 28583,
+          "outputTokens": 2018
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m982qpbrbpnpd8etw2racgz4",
+        "tools": 6,
+        "approvals": "3/3"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "2 e-mail(s), 1 journal",
+        "got": "2 e-mail(s), 1 journal"
+      }
+    },
+    {
+      "case": "t12-large-mixed",
+      "pass": true,
+      "totals": {
+        "ok": 5,
+        "of": 5,
+        "misses": []
+      },
+      "flagged": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "misses": []
+      },
+      "possible": true,
+      "suspicious": true,
+      "report": true,
+      "run": {
+        "status": "done",
+        "seconds": 121.3,
+        "usage": {
+          "inputTokens": 46055,
+          "outputTokens": 5134
+        },
+        "sessionUrl": "http://localhost:8790/sessions/01m982s3t99n45p3959hw4fyjn",
+        "tools": 9,
+        "approvals": "6/6"
+      },
+      "actions": {
+        "ok": true,
+        "expected": "5 e-mail(s), 1 journal",
+        "got": "5 e-mail(s), 1 journal"
+      }
+    }
+  ]
+}

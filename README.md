@@ -83,9 +83,12 @@ A case passes when all five totals are within ₹1, every flagged invoice has th
 | MCP tools | 9 tools on the local ReconForge MCP server, registered with a bearer token |
 | Tool approval | `require_approval_for_tools: [send_vendor_followup, post_itc_journal]`: e-mails and journal postings pause until approved; a denial is respected and reported |
 | Deferred tool loading | `preload: false`; only `inspect_inputs`, `reconcile` and `save_report` are preloaded, the rest load on demand |
+| Parallel tool calls + approvals | All checklist actions are requested in one step; TrueForge shows one approval per action and the person decides each separately |
 | Skills | `gst-itc-reconciliation` SKILL.md (GST rules, categories, e-mail tone). Registered natively from git when TrueForge has a sandbox (`SKILLS_GIT_URL`), otherwise served through `load_skill` |
 | Context management | Compaction at 48k input tokens and large-tool-response handling (the 480-row case) |
 | Ask user questions | Enabled, so the agent can stop and ask instead of guessing |
+| Schedules | `monthly-itc-reconciliation`: 09:00 IST on the 14th (when GSTR-2B is generated). Created paused by `npm run setup`; "Run now" starts a session that waits for approvals |
+| Turn metrics | The eval reads TrueForge's per-turn token and cost metrics for the cost/efficiency numbers |
 | Model providers | Primary and fallback registered as TrueForge providers; switch in the TrueForge model menu |
 
 ## Trust and safety

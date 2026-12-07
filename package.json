@@ -17,7 +17,7 @@
     "expected": "python -I tests/reference.py --write",
     "gen": "tsx src/data/generate.ts",
     "gstin": "tsx src/cli/gstin.ts",
-    "check": "tsc --noEmit -p . && tsx --test src/**/*.test.ts"
+    "check": "tsc --noEmit -p . && tsx --test src/engine/engine.test.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

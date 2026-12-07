@@ -120,13 +120,49 @@ export function postItcJournal(caseName: string): { journal_id: string; lines: n
   return { journal_id: journalId, lines: rows.length, total: totalRupees, file: 'workspace/ledger/journal.csv' };
 }
 
-export function saveReport(caseName: string, summary: string, sessionUrl: string | undefined): { json: string; html: string } {
+export const MAX_FOLLOW_UPS = 5;
+
+export interface PlannedAction {
+  tool: 'send_vendor_followup' | 'post_itc_journal';
+  args: { case: string; gstin?: string };
+  why: string;
+  key: string;
+}
+
+/** The consequential actions a reconciliation calls for: e-mails to the 5 suppliers with most ITC at risk, then the hold journal. */
+export function plannedActions(r: Reconciliation): PlannedAction[] {
+  const out: PlannedAction[] = r.follow_ups.slice(0, MAX_FOLLOW_UPS).map((f) => ({
+    tool: 'send_vendor_followup',
+    args: { case: r.case, gstin: f.gstin },
+    why: `${f.supplier_name}: ${f.invoices.length} invoice(s), ITC ${inr(f.at_risk)} on hold`,
+    key: `email:${f.gstin}`,
+  }));
+  if (r.totals.itc_at_risk > 0) out.push({ tool: 'post_itc_journal', args: { case: r.case }, why: `move ITC at risk ${inr(r.totals.itc_at_risk)} to "ITC on hold"`, key: 'journal' });
+  return out;
+}
+
+const isDeclined = (a: PlannedAction, declined: string[]) =>
+  declined.some((d) => (a.args.gstin ? d.toUpperCase().includes(a.args.gstin) : /journal/i.test(d)));
+
+/** Planned actions that were neither carried out for these inputs nor reported as denied by the user. */
+export function pendingActions(r: Reconciliation, declined: string[]): PlannedAction[] {
+  const hash = inputsHash(r);
+  const done = new Set(actions(r.case).filter((a) => a.inputs_hash === hash).map((a) => a.key));
+  return plannedActions(r).filter((a) => !done.has(a.key) && !isDeclined(a, declined));
+}
+
+export function saveReport(caseName: string, summary: string, sessionUrl: string | undefined, declined: string[] = []): { json: string; html: string } {
   const r = currentReconciliation(caseName);
   const dir = outputDir(r.case);
   const savedAt = now();
-  const acts = actions(r.case);
-  writeFileSync(path.join(dir, 'report.json'), JSON.stringify({ ...r, summary, saved_at: savedAt, session_url: sessionUrl, actions: acts }, null, 2));
+  const hash = inputsHash(r);
+  const acts = actions(r.case).filter((a) => a.inputs_hash === hash);
+  const denied = plannedActions(r)
+    .filter((a) => isDeclined(a, declined) && !acts.some((x) => x.key === a.key))
+    .map((a) => ({ kind: a.tool === 'post_itc_journal' ? 'journal_posting' : 'vendor_email', at: savedAt, detail: `NOT DONE (denied by the user): ${a.why}` }));
+  const shown = [...acts, ...denied];
+  writeFileSync(path.join(dir, 'report.json'), JSON.stringify({ ...r, summary, saved_at: savedAt, session_url: sessionUrl, actions: acts, denied_actions: denied }, null, 2));
   writeFileSync(path.join(dir, 'report.md'), summary);
-  writeFileSync(path.join(dir, 'report.html'), renderReportHtml(r, { summary, savedAt, sessionUrl, actions: acts }));
+  writeFileSync(path.join(dir, 'report.html'), renderReportHtml(r, { summary, savedAt, sessionUrl, actions: shown }));
   return { json: `workspace/outputs/${r.case}/report.json`, html: `/cases/${encodeURIComponent(r.case)}` };
 }

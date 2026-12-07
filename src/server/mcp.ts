@@ -9,7 +9,7 @@ import { CATEGORY_HELP } from '../engine/reconcile.ts';
 import { FILE_NAMES, MAX_ROWS, parseFile } from '../engine/schema.ts';
 import { config, publicUrl } from '../config.ts';
 import { compactForModel, untracedFigures } from './report.ts';
-import { currentReconciliation, postItcJournal, runReconciliation, saveReport, sendVendorFollowUp } from './store.ts';
+import { currentReconciliation, pendingActions, plannedActions, postItcJournal, runReconciliation, saveReport, sendVendorFollowUp } from './store.ts';
 import { listCases, readInputs, resolveCase, ROOT } from './workspace.ts';
 
 const json = (value: unknown, isError = false): CallToolResult => ({ content: [{ type: 'text', text: JSON.stringify(value, null, 2) }], isError });
@@ -122,7 +122,19 @@ export function buildMcpServer(log: (msg: string) => void): McpServer {
       if (!result.ok) {
         return json({ case: result.case, ok: false, blocking_problems: result.errors, next: 'Stop. Tell the user exactly which file/column is wrong; do not guess values.' }, true);
       }
-      return json({ ok: true, ...compactForModel(result), category_meaning: CATEGORY_HELP, report_viewer: `${publicUrl()}/cases/${encodeURIComponent(result.case)}` });
+      const plan = plannedActions(result);
+      return json({
+        ok: true,
+        ...compactForModel(result),
+        categories_present: Object.fromEntries(Object.entries(CATEGORY_HELP).filter(([c]) => ((result.counts as Record<string, number>)[c] ?? 0) > 0)),
+        action_checklist: plan.length
+          ? {
+              do_next: "Call each of these tools, one at a time. Each pauses for the user's approval in TrueForge. If the user denies one, do not retry it; list it in save_report's denied_actions.",
+              actions: plan.map((a) => ({ tool: a.tool, args: a.args, why: a.why })),
+            }
+          : { do_next: 'No consequential action is needed (nothing is at risk). Go straight to save_report.', actions: [] },
+        report_viewer: `${publicUrl()}/cases/${encodeURIComponent(result.case)}`,
+      });
     }),
   );
 
@@ -199,11 +211,23 @@ export function buildMcpServer(log: (msg: string) => void): McpServer {
       inputSchema: {
         case: caseArg,
         summary_markdown: z.string().min(20).max(20000).describe('Your summary for the user in Markdown: headline totals, what needs attention, actions taken. Cite items as R### and file:line.'),
+        denied_actions: z.array(z.string().max(200)).max(10).optional().describe('Checklist actions the user denied, e.g. ["send_vendor_followup 27AQDCS1368Y1ZE", "post_itc_journal"]'),
       },
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
-    wrap('save_report', ({ case: name, summary_markdown }: { case: string; summary_markdown: string }) => {
+    wrap('save_report', ({ case: name, summary_markdown, denied_actions }: { case: string; summary_markdown: string; denied_actions?: string[] }) => {
       const r = currentReconciliation(name);
+      const pending = pendingActions(r, denied_actions ?? []);
+      if (pending.length) {
+        return json(
+          {
+            saved: false,
+            pending_actions: pending.map((a) => ({ tool: a.tool, args: a.args, why: a.why })),
+            fix: 'These checklist actions were neither carried out nor denied. Call each tool now (the user approves or denies it in TrueForge). Only if the user denied one, list it in denied_actions. Then call save_report again.',
+          },
+          true,
+        );
+      }
       const untraced = untracedFigures(summary_markdown, r);
       if (untraced.length) {
         return json(
@@ -215,7 +239,7 @@ export function buildMcpServer(log: (msg: string) => void): McpServer {
           true,
         );
       }
-      const saved = saveReport(r.case, summary_markdown, undefined);
+      const saved = saveReport(r.case, summary_markdown, undefined, denied_actions ?? []);
       return json({ saved: true, report_json: saved.json, report_viewer: `${publicUrl()}${saved.html}` });
     }),
   );

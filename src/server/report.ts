@@ -202,5 +202,5 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td.
 tr:target,tr.hl{outline:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}a.cite{font-family:ui-monospace,Consolas,monospace;font-size:12px}
 form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:10px;max-width:640px}input,button{font:inherit;padding:6px 8px}button{cursor:pointer}
 .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0}pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
-@media (max-width:700px){main{padding:12px}td,th{padding:4px}}
+@media (max-width:900px){main{padding:12px}td,th{padding:4px}table{display:block;overflow-x:auto}}
 `;

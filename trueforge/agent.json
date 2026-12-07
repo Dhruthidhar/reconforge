@@ -7,7 +7,7 @@
       "params": {
         "temperature": 0,
         "max_tokens": 6000,
-        "parallel_tool_calls": false
+        "parallel_tool_calls": true
       }
     },
     "instructions": "",

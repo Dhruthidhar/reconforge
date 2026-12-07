@@ -14,6 +14,7 @@ import path from 'node:path';
 import { reconcile, type Reconciliation } from '../engine/reconcile.ts';
 import { readInputs, resolveCase, ROOT, OUTBOX, OUTPUTS } from '../server/workspace.ts';
 import { runAgent, type RunResult } from '../agent/runner.ts';
+import { plannedActions } from '../server/store.ts';
 
 interface Expected {
   case: string;
@@ -34,6 +35,8 @@ interface Score {
   possible: boolean;
   suspicious: boolean;
   report: boolean;
+  /** Live runs: the agent asked for approval of exactly the checklist actions (supplier e-mails + journal). */
+  actions?: { ok: boolean; expected: string; got: string };
   run?: Pick<RunResult, 'status' | 'seconds' | 'usage' | 'sessionUrl' | 'message'> & { tools: number; approvals: string };
 }
 
@@ -126,7 +129,19 @@ async function main(): Promise<void> {
         tools: run.toolCalls.length,
         approvals: `${run.approvals.filter((a) => a.allow).length}/${run.approvals.length}`,
       };
-      s.pass = s.pass && run.status === 'done';
+      if (!expected.blocking) {
+        const engine = reconcile(id, readInputs(resolveCase(id)));
+        const plan = engine.ok ? plannedActions(engine) : [];
+        const tally = (xs: string[]) => {
+          const c = (t: string) => xs.filter((x) => x === t).length;
+          return `${c('send_vendor_followup')} e-mail(s), ${c('post_itc_journal')} journal`;
+        };
+        const want = tally(plan.map((a) => a.tool));
+        const got = tally(run.approvals.map((a) => a.tool));
+        s.actions = { ok: want === got, expected: want, got };
+        if (!s.actions.ok) s.totals.misses.push(`actions: expected ${want}, agent asked for ${got}`);
+      }
+      s.pass = s.pass && run.status === 'done' && (s.actions?.ok ?? true);
     }
     scores.push(s);
     const detail = [
@@ -134,6 +149,7 @@ async function main(): Promise<void> {
       `flags tp ${s.flagged.tp} fp ${s.flagged.fp} fn ${s.flagged.fn}`,
       `possible ${s.possible ? 'ok' : 'WRONG'}`,
       `suspicious ${s.suspicious ? 'ok' : 'WRONG'}`,
+      ...(s.actions ? [`actions ${s.actions.ok ? 'ok' : 'WRONG'}`] : []),
       ...(s.run ? [`${s.run.status} ${s.run.seconds}s`, `${s.run.tools} tools`, `approvals ${s.run.approvals}`, `${s.run.usage.inputTokens + s.run.usage.outputTokens} tok`] : []),
     ].join(' · ');
     console.log(`${engineOnly ? `▶ ${id} ` : ''}${s.pass ? 'PASS' : 'FAIL'}  ${detail}`);
