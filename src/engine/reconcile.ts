@@ -32,7 +32,7 @@ export const FLAGGED: Category[] = CATEGORY_ORDER.filter((c) => c !== 'MATCHED')
 
 export const CATEGORY_HELP: Record<Category, string> = {
   MATCHED: 'In both files; taxable value, IGST, CGST and SGST each agree within ₹1. ITC claimable.',
-  VALUE_MISMATCH: 'In both files, but at least one amount differs by more than ₹1. Only the lower tax of the two is claimable.',
+  VALUE_MISMATCH: 'In both files, but at least one amount differs by more than ₹1. Only the lower tax of the two is claimable; nothing is claimable when the tax head differs (IGST on one side, CGST+SGST on the other).',
   MISSING_IN_2B: 'In the purchase register, not in GSTR-2B: the supplier has not reported it. ITC at risk; follow up with the supplier.',
   MISSING_IN_BOOKS: 'In GSTR-2B, not in the purchase register: possibly an unrecorded purchase or unclaimed ITC. Review.',
   BLOCKED_IN_2B: 'In both files, but GSTR-2B marks ITC as not available. Not claimable.',
@@ -290,7 +290,8 @@ export function reconcile(caseName: string, texts: Partial<Record<FileKind, stri
     if (!g.itcAvailable) {
       items.push({ ...common, category: 'BLOCKED_IN_2B', flags, differences, claimable: 0, at_risk: rupees(bTax), reason: `GSTR-2B marks ITC on invoice ${g.invoiceNo} as not available` });
     } else if (differences.length > 0) {
-      const claim = Math.min(bTax, gTax);
+      // Credit booked under one tax head is not backed by a GSTR-2B entry under the other: hold all of it.
+      const claim = flags.includes('TAX_HEAD_MISMATCH') ? 0 : Math.min(bTax, gTax);
       const detail = differences.map((d) => `${d.field} books ${fmt(d.books * 100)} vs GSTR-2B ${fmt(d.gstr2b * 100)}`).join('; ');
       items.push({
         ...common,
@@ -299,7 +300,7 @@ export function reconcile(caseName: string, texts: Partial<Record<FileKind, stri
         differences,
         claimable: rupees(claim),
         at_risk: rupees(bTax - claim),
-        reason: `${detail}${flags.includes('TAX_HEAD_MISMATCH') ? ' (IGST charged on one side, CGST+SGST on the other)' : ''}`,
+        reason: `${detail}${flags.includes('TAX_HEAD_MISMATCH') ? ' (IGST charged on one side, CGST+SGST on the other: full ITC held until the supplier or the books are corrected)' : ''}`,
       });
     } else {
       items.push({ ...common, category: 'MATCHED', flags, claimable: rupees(bTax), at_risk: 0, reason: 'all amounts agree within ₹1' });

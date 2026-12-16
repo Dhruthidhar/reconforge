@@ -246,7 +246,7 @@ T('t04-value-mismatch', '20 invoices; GSTR-2B shows a higher taxable value on on
   two[16]!.taxable = round2(two[16]!.taxable + 0.6);
   return { books: { layout: BOOKS_LAYOUT, rows: clone(invoices) }, gstr2b: { layout: GSTR2B_LAYOUT, rows: shuffle(r, two) } };
 });
-T('t05-tax-head-mismatch', '18 invoices; on two, GSTR-2B shows IGST while the books show CGST+SGST (or the reverse) for the same total tax. VALUE_MISMATCH with TAX_HEAD_MISMATCH.', () => {
+T('t05-tax-head-mismatch', '18 invoices; on two, GSTR-2B shows IGST while the books show CGST+SGST (or the reverse) for the same total tax. VALUE_MISMATCH with TAX_HEAD_MISMATCH; their full tax is ITC at risk.', () => {
   const { r, invoices } = baseInvoices(5, 18);
   const two = clone(invoices);
   const intra = two.filter((x) => x.cgst > 0)[0]!;

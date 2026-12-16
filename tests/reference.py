@@ -199,7 +199,11 @@ def solve(case_dir):
             continue
         if any(abs(b[f] - g[f]) > TOL for f in ("taxable", "igst", "cgst", "sgst")):
             add("VALUE_MISMATCH", b, g)
-            claimable += min(b["tax"], g["tax"])
+            # wrong tax head (IGST only on one side, CGST/SGST only on the other): nothing is claimable
+            inter = lambda r: r["igst"] > 0 and r["cgst"] + r["sgst"] == 0
+            intra = lambda r: r["igst"] == 0 and r["cgst"] + r["sgst"] > 0
+            if not ((inter(b) and intra(g)) or (intra(b) and inter(g))):
+                claimable += min(b["tax"], g["tax"])
         else:
             add("MATCHED", b, g)
             claimable += b["tax"]

@@ -18,7 +18,7 @@ So each month the accounts team matches the purchase register against GSTR-2B, c
 | Category | Meaning | What the person should do |
 |---|---|---|
 | MATCHED | Same supplier GSTIN and invoice number; every amount within ₹1 | Claim the ITC |
-| VALUE_MISMATCH | Same invoice, amounts differ by more than ₹1 | Claim the lower tax; ask the supplier to amend (or fix the books if they are wrong). TAX_HEAD_MISMATCH means IGST on one side and CGST+SGST on the other: usually a wrong place of supply on the supplier's invoice |
+| VALUE_MISMATCH | Same invoice, amounts differ by more than ₹1 | Claim the lower tax; ask the supplier to amend (or fix the books if they are wrong). TAX_HEAD_MISMATCH means IGST on one side and CGST+SGST on the other (usually a wrong place of supply): hold the whole tax until the supplier or the books are corrected |
 | MISSING_IN_2B | In the books, not in GSTR-2B | Hold the ITC; ask the supplier to upload the invoice in GSTR-1/IFF |
 | MISSING_IN_BOOKS | In GSTR-2B, not in the books | Check whether the purchase was received and not recorded (unclaimed ITC) or is not ours (report to the supplier) |
 | BLOCKED_IN_2B | GSTR-2B says ITC not available (e.g. Section 17(5) items, place-of-supply rules) | Do not claim; check with the supplier/tax advisor |

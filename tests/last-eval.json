@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07T12:15:49.450Z",
+  "at": "2026-12-16T02:18:44.955Z",
   "engineOnly": false,
   "scores": [
     {
@@ -21,12 +21,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 32.2,
+        "seconds": 25.1,
         "usage": {
-          "inputTokens": 32424,
-          "outputTokens": 1164
+          "inputTokens": 32465,
+          "outputTokens": 1168
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m985z1jzhm73tsvrhzq3fk9a",
+        "sessionUrl": "http://localhost:8790/sessions/01m9y9shc3n9pnevfh9rbgf30d",
         "tools": 4,
         "approvals": "0/0"
       },
@@ -55,12 +55,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 84.6,
+        "seconds": 39,
         "usage": {
-          "inputTokens": 39129,
-          "outputTokens": 2272
+          "inputTokens": 39171,
+          "outputTokens": 2302
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m98600yqar5hfqmnge9vp24w",
+        "sessionUrl": "http://localhost:8790/sessions/01m9y9t9x7gn1yxmz867gz0ktr",
         "tools": 7,
         "approvals": "4/4"
       },
@@ -89,12 +89,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 49.7,
+        "seconds": 28.5,
         "usage": {
-          "inputTokens": 26461,
-          "outputTokens": 1533
+          "inputTokens": 26495,
+          "outputTokens": 1536
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m9862kmq78f4zymae8fq3pvg",
+        "sessionUrl": "http://localhost:8790/sessions/01m9y9vg1f25fg15fdjf59q25d",
         "tools": 3,
         "approvals": "0/0"
       },
@@ -123,12 +123,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 59.5,
+        "seconds": 38.6,
         "usage": {
-          "inputTokens": 37717,
-          "outputTokens": 2337
+          "inputTokens": 37764,
+          "outputTokens": 2348
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m9864474rpsve9eqvwd793qw",
+        "sessionUrl": "http://localhost:8790/sessions/01m9y9wbxf1897necpf0jmfdw4",
         "tools": 6,
         "approvals": "3/3"
       },
@@ -157,19 +157,19 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 58.7,
+        "seconds": 41.8,
         "usage": {
-          "inputTokens": 26517,
-          "outputTokens": 1742
+          "inputTokens": 37967,
+          "outputTokens": 2144
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m9865yb4ynw3hxfhd9ms4g4z",
-        "tools": 3,
-        "approvals": "0/0"
+        "sessionUrl": "http://localhost:8790/sessions/01m9y9xhk66knx4gv4k2nvsmpj",
+        "tools": 6,
+        "approvals": "3/3"
       },
       "actions": {
         "ok": true,
-        "expected": "0 e-mail(s), 0 journal",
-        "got": "0 e-mail(s), 0 journal"
+        "expected": "2 e-mail(s), 1 journal",
+        "got": "2 e-mail(s), 1 journal"
       }
     },
     {
@@ -191,12 +191,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 39.3,
+        "seconds": 31.7,
         "usage": {
-          "inputTokens": 34470,
-          "outputTokens": 1518
+          "inputTokens": 34675,
+          "outputTokens": 1589
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m9867qm3ngs0k04gb4rcrtyj",
+        "sessionUrl": "http://localhost:8790/sessions/01m9y9ytdmk71aerb09kde0dmp",
         "tools": 4,
         "approvals": "1/1"
       },
@@ -225,12 +225,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 82.7,
+        "seconds": 80.8,
         "usage": {
-          "inputTokens": 37181,
-          "outputTokens": 2792
+          "inputTokens": 37324,
+          "outputTokens": 2834
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m9868y01vf4qend7ag2pjzar",
+        "sessionUrl": "http://localhost:8790/sessions/01m9y9zscs7254zxeg96rwafa3",
         "tools": 4,
         "approvals": "1/1"
       },
@@ -259,12 +259,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 87.8,
+        "seconds": 57,
         "usage": {
-          "inputTokens": 48230,
-          "outputTokens": 3617
+          "inputTokens": 48259,
+          "outputTokens": 3604
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m986beq8j1h5cyjye1hfdzec",
+        "sessionUrl": "http://localhost:8790/sessions/01m9ya28afqvv44pqer8c4rehb",
         "tools": 5,
         "approvals": "1/1"
       },
@@ -293,12 +293,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 91.2,
+        "seconds": 41,
         "usage": {
-          "inputTokens": 39427,
-          "outputTokens": 2951
+          "inputTokens": 38755,
+          "outputTokens": 2325
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m986e4eb9dmxyhw6bqvc8ds6",
+        "sessionUrl": "http://localhost:8790/sessions/01m9ya40147vz51jh8jywrpmg1",
         "tools": 6,
         "approvals": "3/3"
       },
@@ -327,12 +327,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 70.8,
+        "seconds": 37.6,
         "usage": {
-          "inputTokens": 37861,
-          "outputTokens": 2505
+          "inputTokens": 38143,
+          "outputTokens": 2512
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m986gxh75bnd1byn08q6ev0v",
+        "sessionUrl": "http://localhost:8790/sessions/01m9ya582rkw79v9t2z9rgza1x",
         "tools": 6,
         "approvals": "3/3"
       },
@@ -361,13 +361,13 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 36.6,
+        "seconds": 27.6,
         "usage": {
-          "inputTokens": 32630,
-          "outputTokens": 1247
+          "inputTokens": 25141,
+          "outputTokens": 1017
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m986k2mr4vzq778ehz6vn9nv",
-        "tools": 4,
+        "sessionUrl": "http://localhost:8790/sessions/01m9ya6csmpcadf4w9y41sw402",
+        "tools": 3,
         "approvals": "0/0"
       },
       "actions": {
@@ -395,12 +395,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 220.1,
+        "seconds": 57.9,
         "usage": {
-          "inputTokens": 54707,
-          "outputTokens": 5529
+          "inputTokens": 54565,
+          "outputTokens": 5087
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m986m6ejmqkjyf3fmar37rjn",
+        "sessionUrl": "http://localhost:8790/sessions/01m9ya77qb12rw04m6c182539q",
         "tools": 9,
         "approvals": "6/6"
       },
@@ -429,12 +429,12 @@
       "report": true,
       "run": {
         "status": "done",
-        "seconds": 56.3,
+        "seconds": 35.3,
         "usage": {
-          "inputTokens": 37134,
-          "outputTokens": 2117
+          "inputTokens": 37228,
+          "outputTokens": 2147
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m986txgnkd6pkj46rhdxyy5z",
+        "sessionUrl": "http://localhost:8790/sessions/01m9ya909yjedsvybjfh9rb3r7",
         "tools": 5,
         "approvals": "2/2"
       },
@@ -463,12 +463,12 @@
       "report": false,
       "run": {
         "status": "done",
-        "seconds": 12.5,
+        "seconds": 4.1,
         "usage": {
           "inputTokens": 10866,
-          "outputTokens": 337
+          "outputTokens": 269
         },
-        "sessionUrl": "http://localhost:8790/sessions/01m986wmhf977f1pash8bzsqh5",
+        "sessionUrl": "http://localhost:8790/sessions/01m9yaa2sv0hpfvwnxgvdf8v4z",
         "tools": 1,
         "approvals": "0/0"
       }

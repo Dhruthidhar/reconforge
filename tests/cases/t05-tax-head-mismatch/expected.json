@@ -3,8 +3,8 @@
   "totals": {
     "books_itc_total": 466972.43,
     "gstr2b_itc_total": 466972.43,
-    "claimable_itc": 466972.43,
-    "itc_at_risk": 0.0,
+    "claimable_itc": 445787.87,
+    "itc_at_risk": 21184.56,
     "unclaimed_in_2b": 0.0
   },
   "counts": {

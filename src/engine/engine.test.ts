@@ -55,6 +55,17 @@ test('totals: claimable takes the lower tax; at risk = books - claimable', () =>
   assert.deepEqual(r.totals, { books_itc_total: 2718, gstr2b_itc_total: 2436, claimable_itc: 2400, itc_at_risk: 318, unclaimed_in_2b: 36 });
 });
 
+test('wrong tax head: nothing is claimable and a follow-up is planned', () => {
+  const books = `${H}\nT1,${G2},1000.00,0,90.00,90.00\n`;
+  const twob = `${H}\nT1,${G2},1000.00,180.00,0,0\n`;
+  const r = reconcile('t', { books, gstr2b: twob });
+  assert.ok(r.ok);
+  assert.deepEqual(r.items[0]!.flags, ['TAX_HEAD_MISMATCH']);
+  assert.equal(r.totals.claimable_itc, 0);
+  assert.equal(r.totals.itc_at_risk, 180);
+  assert.equal(r.follow_ups.length, 1);
+});
+
 test('missing required column is refused, not guessed', () => {
   const r = reconcile('t', { books: `invoice_no,supplier_gstin,igst\nA,${G1},10\n`, gstr2b: `${H}\n` });
   assert.equal(r.ok, false);

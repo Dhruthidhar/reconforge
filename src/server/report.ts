@@ -58,7 +58,7 @@ export function compactForModel(r: Reconciliation, opts: { maxItems?: number } =
     how_totals_are_computed: {
       books_itc_total: 'sum of IGST+CGST+SGST over every purchase-register row whose amounts can be read',
       gstr2b_itc_total: 'same, over every GSTR-2B row',
-      claimable_itc: 'MATCHED rows: books tax; VALUE_MISMATCH rows: the lower of books tax and GSTR-2B tax',
+      claimable_itc: 'MATCHED rows: books tax; VALUE_MISMATCH rows: the lower of books tax and GSTR-2B tax, or 0 if flagged TAX_HEAD_MISMATCH',
       itc_at_risk: 'books_itc_total - claimable_itc',
       unclaimed_in_2b: 'GSTR-2B tax of MISSING_IN_BOOKS rows whose ITC is available',
     },
@@ -174,7 +174,7 @@ export function renderReportHtml(r: Reconciliation, extras: ReportExtras = {}): 
 <div class="cards">
 ${card('ITC in purchase register', t.books_itc_total, 'Σ IGST+CGST+SGST, all readable rows')}
 ${card('ITC in GSTR-2B', t.gstr2b_itc_total, 'Σ IGST+CGST+SGST, all readable rows')}
-${card('Claimable ITC', t.claimable_itc, 'MATCHED: books tax · MISMATCH: lower of the two', 'good')}
+${card('Claimable ITC', t.claimable_itc, 'MATCHED: books tax · MISMATCH: lower of the two (0 if wrong tax head)', 'good')}
 ${card('ITC at risk', t.itc_at_risk, 'books total − claimable', 'risk')}
 ${card('Unclaimed in GSTR-2B', t.unclaimed_in_2b, 'MISSING_IN_BOOKS with ITC available', 'warn')}
 </div>
