@@ -4,7 +4,7 @@ import { parseCsv } from './csv.ts';
 import { checkGstin, gstinCheckChar, makeGstin } from './gstin.ts';
 import { reconcile } from './reconcile.ts';
 import { looksLikeInstruction, normalizeInvoiceNo, parseAmount } from './schema.ts';
-import { moneyMentions, untracedFigures } from '../server/report.ts';
+import { compactForModel, moneyMentions, untracedFigures } from '../server/report.ts';
 
 const G1 = makeGstin('27', 'AAPFU0939F');
 const G2 = makeGstin('29', 'AABCT1332L');
@@ -85,4 +85,26 @@ test('traceability check rejects amounts that are not in the reconciliation', ()
   assert.deepEqual(untracedFigures('Claimable ₹1,800.00 on 1 invoice (line 2, 2026)', r), []);
   assert.deepEqual(untracedFigures('Claimable ₹1,850.00', r), ['₹1,850.00']);
   assert.equal(moneyMentions('total 2400.00 and 7 items').length, 1);
+});
+
+test('traceability check accepts the ₹1 tolerance and a quoted negative source amount, nothing else', () => {
+  const r = reconcile('t', { books: `${H}\nN1,${G2},1000.00,-450.00,0,0\n`, gstr2b: `${H}\n` });
+  assert.ok(r.ok);
+  assert.deepEqual(untracedFigures('All agree within ₹1. Row L2 has igst -450.00.', r), []);
+  assert.deepEqual(untracedFigures('Tax ₹2 and -451.00', r), ['₹2', '-451.00']);
+});
+
+test('top items are ranked by the engine, largest amount first', () => {
+  const r = reconcile('t', { books: `${H}\nS1,${G2},1000.00,100.00,0,0\nS2,${G2},5000.00,900.00,0,0\n`, gstr2b: `${H}\nS3,${G2},2000.00,300.00,0,0\n` });
+  assert.ok(r.ok);
+  const top = compactForModel(r).top_items_by_amount as string[];
+  assert.deepEqual(top.map((t) => t.split(' ').slice(1).join(' ')), ['₹900.00 at risk', '₹300.00 unclaimed', '₹100.00 at risk']);
+});
+
+test('amounts reach the model in Indian format, and misplaced commas are rejected', () => {
+  const r = reconcile('t', { books: `${H}\nC1,${G2},93061841.50,16751131.47,0,0\n`, gstr2b: `${H}\nC1,${G2},93061841.50,16751131.47,0,0\n` });
+  assert.ok(r.ok);
+  assert.equal((compactForModel(r).totals_inr as Record<string, string>).claimable_itc, '₹1,67,51,131.47');
+  for (const good of ['₹1,67,51,131.47', 'Rs. 1,67,51,131.47', '1,67,51,131.47', '16751131.47', 'Total ₹1,67,51,131.47, all matched.']) assert.deepEqual(untracedFigures(good, r), [], good);
+  assert.equal(untracedFigures('₹16,75,11,31.47', r).length, 1);
 });

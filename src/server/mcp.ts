@@ -12,7 +12,7 @@ import { compactForModel, untracedFigures } from './report.ts';
 import { currentReconciliation, pendingActions, plannedActions, postItcJournal, runReconciliation, saveReport, sendVendorFollowUp } from './store.ts';
 import { listCases, readInputs, resolveCase, ROOT } from './workspace.ts';
 
-const json = (value: unknown, isError = false): CallToolResult => ({ content: [{ type: 'text', text: JSON.stringify(value, null, 2) }], isError });
+const json = (value: unknown, isError = false): CallToolResult => ({ content: [{ type: 'text', text: JSON.stringify(value) }], isError });
 const fail = (message: string): CallToolResult => ({ content: [{ type: 'text', text: `Refused: ${message}` }], isError: true });
 
 const caseArg = z.string().min(1).max(80).describe('Case folder name, e.g. "sample-1-normal" or the name the user gave (inputs live in workspace/inputs/<case>/)');
@@ -129,7 +129,7 @@ export function buildMcpServer(log: (msg: string) => void): McpServer {
         categories_present: Object.fromEntries(Object.entries(CATEGORY_HELP).filter(([c]) => ((result.counts as Record<string, number>)[c] ?? 0) > 0)),
         action_checklist: plan.length
           ? {
-              do_next: "Call each of these tools, one at a time. Each pauses for the user's approval in TrueForge. If the user denies one, do not retry it; list it in save_report's denied_actions.",
+              do_next: "Call all of these tools in one step (parallel tool calls). Each pauses for the user's approval in TrueForge. If the user denies one, do not retry it; list it in save_report's denied_actions.",
               actions: plan.map((a) => ({ tool: a.tool, args: a.args, why: a.why })),
             }
           : { do_next: 'No consequential action is needed (nothing is at risk). Go straight to save_report.', actions: [] },
@@ -234,7 +234,7 @@ export function buildMcpServer(log: (msg: string) => void): McpServer {
           {
             saved: false,
             untraceable_amounts: untraced,
-            fix: 'Every ₹ amount must be copied from the reconcile result (totals_inr, category_totals_inr, supplier_follow_ups or a flagged item). Remove or replace these amounts and call save_report again.',
+            fix: 'Every ₹ amount must be copied exactly, commas included, from the reconcile result (totals_inr, category_totals_inr, supplier_follow_ups or a flagged item). Remove or replace these amounts and call save_report again.',
           },
           true,
         );

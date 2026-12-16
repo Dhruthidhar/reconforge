@@ -82,7 +82,7 @@ Let **tax** of a row = IGST + CGST + SGST.
 ## 4. What counts as correct
 
 - All five totals within **₹1** of your hand answer.
-- Every non-MATCHED invoice listed with the right category and its file line(s) (the report viewer lists all of them; the chat summary lists up to the 25 largest plus category sums).
+- Every non-MATCHED invoice listed with the right category and its file line(s) (the report viewer lists all of them; its summary lists up to the 25 largest plus category sums, and the chat reply gives totals, counts and the top 5).
 - Possible matches and suspicious-text rows listed with their lines.
 - Every ₹ amount in the agent's summary also appears in the reconciliation (the agent cannot save a report otherwise), and each flagged invoice cites `file:Lline`.
 - Consequential actions (supplier e-mails, ITC-hold journal) happen only after you approve them in TrueForge.

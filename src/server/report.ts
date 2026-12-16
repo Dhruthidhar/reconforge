@@ -1,11 +1,11 @@
 import type { Category, Item, Reconciliation } from '../engine/reconcile.ts';
-import { CATEGORY_HELP, CATEGORY_ORDER } from '../engine/reconcile.ts';
+import { CATEGORY_HELP, CATEGORY_ORDER, TOLERANCE_PAISE } from '../engine/reconcile.ts';
 
 const toPaise = (n: number) => Math.round(n * 100);
 
-/** Every ₹ figure the reconciliation produced, in paise. */
+/** Every ₹ figure the reconciliation produced, in paise, plus the ₹1 tolerance and negative source amounts quoted as DATA_ERROR. */
 export function knownFigures(r: Reconciliation): Set<number> {
-  const set = new Set<number>([0]);
+  const set = new Set<number>([0, TOLERANCE_PAISE]);
   const add = (n: number | undefined | null) => {
     if (typeof n === 'number' && Number.isFinite(n)) set.add(Math.abs(toPaise(n)));
   };
@@ -15,6 +15,7 @@ export function knownFigures(r: Reconciliation): Set<number> {
     [item.claimable, item.at_risk, item.unclaimed].forEach(add);
     for (const s of [item.books, item.gstr2b]) if (s?.amounts) Object.values(s.amounts).forEach(add);
     for (const d of item.differences ?? []) [d.books, d.gstr2b, d.difference].forEach(add);
+    if (item.category === 'DATA_ERROR') for (const m of item.reason.matchAll(/negative amount (-\d+(?:\.\d+)?)/g)) add(Number(m[1]));
   }
   for (const f of r.follow_ups) {
     add(f.at_risk);
@@ -40,10 +41,13 @@ export function moneyMentions(text: string): Array<{ raw: string; paise: number 
   return out;
 }
 
-/** Returns the money figures in the text that do not appear anywhere in the reconciliation. */
+/** Commas, when used, must group the Indian way: 1,67,51,131.47. */
+const badGrouping = (raw: string) => raw.includes(',') && !/^-?\d{1,2}(?:,\d{2})*,\d{3}(?:\.\d+)?$/.test(raw);
+
+/** Returns the money figures in the text that do not appear anywhere in the reconciliation, or whose commas are misplaced. */
 export function untracedFigures(text: string, r: Reconciliation): string[] {
   const known = knownFigures(r);
-  return [...new Set(moneyMentions(text).filter((m) => !known.has(m.paise)).map((m) => m.raw))];
+  return [...new Set(moneyMentions(text).filter((m) => !known.has(m.paise) || badGrouping(m.raw.replace(/[^\d.,-]/g, '').replace(/^\.|[.,]+$/g, ''))).map((m) => m.raw))];
 }
 
 export const inr = (n: number) => `₹${n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -51,10 +55,11 @@ export const inr = (n: number) => `₹${n.toLocaleString('en-IN', { minimumFract
 export function compactForModel(r: Reconciliation, opts: { maxItems?: number } = {}): Record<string, unknown> {
   const flagged = r.items.filter((i) => i.category !== 'MATCHED');
   const max = opts.maxItems ?? 60;
+  const impact = (i: Item) => Math.max(i.at_risk, i.unclaimed);
   return {
     case: r.case,
     inputs: r.inputs.map((i) => `${i.file}: ${i.data_rows} data rows (sha256 ${i.sha256.slice(0, 12)})`),
-    totals_inr: r.totals,
+    totals_inr: Object.fromEntries(Object.entries(r.totals).map(([k, v]) => [k, inr(v)])),
     how_totals_are_computed: {
       books_itc_total: 'sum of IGST+CGST+SGST over every purchase-register row whose amounts can be read',
       gstr2b_itc_total: 'same, over every GSTR-2B row',
@@ -63,7 +68,11 @@ export function compactForModel(r: Reconciliation, opts: { maxItems?: number } =
       unclaimed_in_2b: 'GSTR-2B tax of MISSING_IN_BOOKS rows whose ITC is available',
     },
     counts: Object.fromEntries(Object.entries(r.counts).filter(([, v]) => v > 0)),
-    category_totals_inr: Object.fromEntries(Object.entries(r.category_totals).filter(([, t]) => t.count > 0)),
+    category_totals_inr: Object.fromEntries(
+      Object.entries(r.category_totals)
+        .filter(([, t]) => t.count > 0)
+        .map(([c, { count, ...sums }]) => [c, { count, ...Object.fromEntries(Object.entries(sums).filter(([, v]) => v !== 0).map(([k, v]) => [k, inr(v)])) }]),
+    ),
     flagged_items: flagged.slice(0, max).map((i) => ({
       id: i.id,
       category: i.category,
@@ -71,17 +80,18 @@ export function compactForModel(r: Reconciliation, opts: { maxItems?: number } =
       gstin: i.gstin,
       supplier: i.supplier_name,
       invoice_no: i.invoice_no,
-      at_risk: i.at_risk || undefined,
-      claimable: i.claimable || undefined,
-      unclaimed: i.unclaimed || undefined,
+      at_risk: i.at_risk ? inr(i.at_risk) : undefined,
+      claimable: i.claimable ? inr(i.claimable) : undefined,
+      unclaimed: i.unclaimed ? inr(i.unclaimed) : undefined,
       reason: i.reason,
       cite: i.citations.join(' + '),
     })),
     flagged_items_not_shown: Math.max(0, flagged.length - max),
+    top_items_by_amount: [...flagged].sort((a, b) => impact(b) - impact(a)).slice(0, 5).map((i) => `${i.id} ${inr(impact(i))} ${i.at_risk >= i.unclaimed ? 'at risk' : 'unclaimed'}`),
     matched_items: r.counts.MATCHED,
     possible_matches: r.possible_matches.map((p) => p.message),
     warnings: r.warnings.map((w) => `${w.code} ${w.citation}: ${w.message}`),
-    supplier_follow_ups: r.follow_ups.map((f) => ({ gstin: f.gstin, supplier: f.supplier_name, at_risk: f.at_risk, invoices: f.invoices.map((i) => `${i.invoice_no} (${i.citation}, ${inr(i.at_risk)})`) })),
+    supplier_follow_ups: r.follow_ups.map((f) => ({ gstin: f.gstin, supplier: f.supplier_name, at_risk: inr(f.at_risk), invoices: f.invoices.map((i) => `${i.invoice_no} (${i.citation}, ${inr(i.at_risk)})`) })),
   };
 }
 
